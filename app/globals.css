@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Base — Ecuador atardecer, modo claro */
+  --background: #fffaf2;
+  --foreground: #1a1a2e;
+  --muted: #faf3e7;
+  --muted-foreground: #5a5a6e;
+  --border: #e8dec9;
+
+  /* Acentos: atardecer ecuatoriano */
+  --sunset-orange: #ff7a3d;
+  --sunset-coral: #ff6b9e;
+  --sunset-violet: #6b3fa0;
+
+  /* Acentos: Barça */
+  --barca-blue: #004d98;
+  --barca-grana: #a50044;
+  --barca-gold: #ffed02;
+
+  /* Paisaje andino */
+  --snow: #f3f7fa;
+  --mountain: #1a2340;
+  --forest: #0f3a2e;
+
+  /* Sistema */
+  --primary: var(--sunset-orange);
+  --primary-foreground: #ffffff;
+  --accent: var(--barca-grana);
+  --accent-foreground: #ffffff;
+}
+
+.dark {
+  /* Base — modo oscuro, atardecer nocturno */
+  --background: #0a0a14;
+  --foreground: #f3f7fa;
+  --muted: #141428;
+  --muted-foreground: #a0a0b8;
+  --border: #1f1f3a;
+
+  --primary: var(--sunset-orange);
+  --primary-foreground: #0a0a14;
+  --accent: var(--sunset-coral);
+  --accent-foreground: #0a0a14;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-sunset-orange: var(--sunset-orange);
+  --color-sunset-coral: var(--sunset-coral);
+  --color-sunset-violet: var(--sunset-violet);
+  --color-barca-blue: var(--barca-blue);
+  --color-barca-grana: var(--barca-grana);
+  --color-barca-gold: var(--barca-gold);
+  --color-snow: var(--snow);
+  --color-mountain: var(--mountain);
+  --color-forest: var(--forest);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Smooth scroll with Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+::selection {
+  background: var(--sunset-orange);
+  color: #ffffff;
+}
+
+/* Hero text — adaptativo al tema del canvas 3D.
+   Dark: texto blanco con sombra oscura (contraste contra atardecer).
+   Light: texto oscuro con halo blanco (contraste contra día playero). */
+.hero-text {
+  color: #ffffff;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+}
+.hero-text strong {
+  color: #ffffff;
+}
+
+:where(.light) .hero-text {
+  color: #0b1a2e;
+  text-shadow: 0 2px 20px rgba(255, 255, 255, 0.6);
+}
+:where(.light) .hero-text strong {
+  color: #0b1a2e;
+}
+
+/* Botón outlined del hero — cambia bordes y fondo con tema. */
+.hero-outline {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+}
+.hero-outline:hover {
+  background: rgba(0, 0, 0, 0.55);
+}
+:where(.light) .hero-outline {
+  border: 1px solid rgba(11, 26, 46, 0.2);
+  background: rgba(255, 255, 255, 0.4);
+  color: #0b1a2e;
+}
+:where(.light) .hero-outline:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+/* Vignette del hero — oscurece izquierda (zona del texto) en dark,
+   aclara en light. Garantiza contraste del texto sobre el canvas 3D. */
+.hero-vignette {
+  background:
+    radial-gradient(ellipse 60% 100% at 0% 50%, rgba(10,10,20,0.75), transparent 55%),
+    linear-gradient(180deg, rgba(10,10,20,0.15) 0%, transparent 25%, transparent 60%, rgba(10,10,20,0.55) 100%);
+}
+:where(.light) .hero-vignette {
+  background:
+    radial-gradient(ellipse 60% 100% at 0% 50%, rgba(255,255,255,0.65), transparent 55%),
+    linear-gradient(180deg, rgba(255,255,255,0.15) 0%, transparent 30%, transparent 70%, rgba(214,236,255,0.4) 100%);
+}
